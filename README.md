@@ -20,8 +20,6 @@ Instead of estimating which sentences appear important, Sentinel identifies whic
 
 ### End-to-End Time to First Token (TTFT)
 
-We measured end-to-end TTFT on a **single NVIDIA GeForce RTX 5090 GPU**.
-
 <p align="center">
   <img src="assets/longbench_ttft.png" alt="Absolute TTFT for Full Context on the original prompt and Sentinel-0.5B, with a heatmap of compressor speedups" width="900"/>
 </p>
@@ -30,6 +28,8 @@ Sentinel-0.5B has the lowest end-to-end TTFT in all five bins. Including compres
 
 <details>
 <summary>TTFT setup and full results</summary>
+
+We measured end-to-end TTFT on a **single NVIDIA GeForce RTX 5090 GPU**.
 
 We used Qwen2.5-7B-Instruct as the reader and a **2,000-token retained-context budget** across the five input-length bins starting at 2K tokens. For each compressor, end-to-end TTFT is mean compression latency plus mean reader TTFT on the compressed prompt. Full Context reports mean reader TTFT on the original prompt. Times are in milliseconds, and speedups are relative to Full Context.
 
@@ -110,7 +110,7 @@ SD, MD, and Sum denote single-document QA, multi-document QA, and summarization.
 
 ### Compressor-Only Profiling
 
-We profiled all compressors on a **single NVIDIA GeForce RTX 5090 GPU**, extending the paper’s Figure 4 protocol to include EHPC and Sentinel-8B. We sampled **100 LongBench examples per input-length bin below 32K tokens** and used **all 92 eligible examples in the ≥32K bin**. Each cell reports mean compression latency (ms) / P95 peak allocated GPU memory (GiB).
+We extended the paper’s Figure 4 protocol to include EHPC and Sentinel-8B. We sampled **100 LongBench examples per input-length bin below 32K tokens** and used **all 92 eligible examples in the ≥32K bin**. Each cell reports mean compression latency (ms) / P95 peak allocated GPU memory (GiB).
 
 | Input length (tokens) | Sentinel-0.5B | Sentinel-8B | EHPC | LLMLingua-2 | CPC |
 |:--|--:|--:|--:|--:|--:|
