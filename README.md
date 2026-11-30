@@ -20,6 +20,8 @@ Instead of estimating which sentences appear important, Sentinel identifies whic
 
 ### End-to-End Time to First Token (TTFT)
 
+We measured end-to-end TTFT on a **single NVIDIA GeForce RTX 5090 GPU**.
+
 <p align="center">
   <img src="assets/longbench_ttft.png" alt="Absolute TTFT for Full Context on the original prompt and Sentinel-0.5B, with a heatmap of compressor speedups" width="900"/>
 </p>
@@ -108,7 +110,7 @@ SD, MD, and Sum denote single-document QA, multi-document QA, and summarization.
 
 ### Compressor-Only Profiling
 
-We extended the paper’s Figure 4 protocol to include EHPC and Sentinel-8B. We sampled **100 LongBench examples per input-length bin below 32K tokens** and used **all 92 eligible examples in the ≥32K bin**. Each cell reports mean compression latency (ms) / P95 peak allocated GPU memory (GiB).
+We profiled all compressors on a **single NVIDIA GeForce RTX 5090 GPU**, extending the paper’s Figure 4 protocol to include EHPC and Sentinel-8B. We sampled **100 LongBench examples per input-length bin below 32K tokens** and used **all 92 eligible examples in the ≥32K bin**. Each cell reports mean compression latency (ms) / P95 peak allocated GPU memory (GiB).
 
 | Input length (tokens) | Sentinel-0.5B | Sentinel-8B | EHPC | LLMLingua-2 | CPC |
 |:--|--:|--:|--:|--:|--:|
